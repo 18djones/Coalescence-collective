@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery Name — Digital Art Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1a2f; --lilac:#e6e0ff; --pink:#ff6fb5; --sun:#ffd23f; --mint:#5eead4; --white:#fff;
+  --border:3px solid var(--ink);
+  --pop:5px 5px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--lilac);color:var(--ink);line-height:1.6;font-size:1.0625rem;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+
+/* NAV */
+header{position:sticky;top:0;z-index:10;background:var(--lilac);border-bottom:var(--border);padding:.8rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:.5rem}
+.logo i{width:1.5rem;height:1.5rem;background:var(--pink);border:var(--border);border-radius:50% 50% 50% 0;display:inline-block;transition:transform .4s}
+.logo:hover i{transform:rotate(270deg)}
+nav{display:flex;gap:.6rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;padding:.35rem 1rem;border:var(--border);border-radius:99px;background:var(--white);transition:transform .15s,box-shadow .15s,background .15s}
+nav a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink);background:var(--sun)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--white)}
+
+main{flex:1}
+.view{display:none;animation:none}
+.view.active{display:block}
+.wrap{max-width:1050px;margin:0 auto;padding:3rem 1.25rem}
+
+/* HOME */
+.hero{padding-top:3.5rem;padding-bottom:2rem}
+h1.big{font-size:clamp(3rem,11vw,8rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
+h1.big span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+h1.big span:hover{transform:translateY(-.12em) rotate(-8deg)}
+h1.big .c1{color:var(--pink)} h1.big .c2{color:var(--ink);-webkit-text-stroke:0}
+.tag{margin-top:1.5rem;font-size:1.25rem;max-width:34ch}
+.btn{display:inline-block;margin-top:1.5rem;font-weight:800;text-decoration:none;background:var(--sun);border:var(--border);border-radius:14px;padding:.7rem 1.4rem;box-shadow:var(--pop);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.ticker{border-block:var(--border);background:var(--ink);color:var(--sun);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1.3rem;padding:.5rem 0}
+.ticker div{display:inline-block;padding-left:100%;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+.concept{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;align-items:start}
+.concept h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1;letter-spacing:-.04em}
+.concept .card{background:var(--white);border:var(--border);border-radius:22px;box-shadow:var(--pop);padding:1.75rem;transform:rotate(1deg)}
+.concept p+p{margin-top:1rem}
+
+/* GALLERY */
+.gallery-head{margin-bottom:2rem}
+.gallery-head h1{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.04em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2rem 1.5rem}
+.frame{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0}
+.ph{aspect-ratio:4/5;border:var(--border);border-radius:16px;background:var(--white);display:grid;place-items:center;font-weight:600;box-shadow:var(--pop);transition:transform .2s;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.frame:nth-child(4n+1) .ph{background:var(--pink)}
+.frame:nth-child(4n+2) .ph{background:var(--sun)}
+.frame:nth-child(4n+3) .ph{background:var(--mint)}
+.frame:nth-child(even) .ph{aspect-ratio:1}
+.frame:hover .ph{transform:rotate(-1.5deg) scale(1.02)}
+.frame small{display:block;margin-top:.7rem;font-weight:600}
+
+/* LIGHTBOX */
+dialog{border:var(--border);border-radius:22px;padding:1.25rem;max-width:min(560px,92vw);width:100%;background:var(--white);box-shadow:8px 8px 0 var(--ink)}
+dialog::backdrop{background:rgba(29,26,47,.7)}
+dialog .ph{aspect-ratio:4/3;box-shadow:none;background:var(--lilac)}
+dialog h2{margin-top:1rem;font-size:1.4rem}
+dialog button{margin-top:1rem;font:inherit;font-weight:800;background:var(--pink);border:var(--border);border-radius:99px;padding:.3rem 1.2rem;cursor:pointer}
+
+/* ABOUT */
+.about{max-width:680px}
+.about h1{font-size:clamp(2.4rem,7vw,4.5rem);letter-spacing:-.045em;line-height:1}
+.about h2{font-size:1.4rem;font-weight:600;margin:.75rem 0 2rem;display:inline-block;background:var(--sun);border:var(--border);border-radius:99px;padding:.1rem 1rem}
+.about p{margin-bottom:1.2rem}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--white);border-top:var(--border)}
+footer .wrap{padding-block:2.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+footer h3{color:var(--mint);font-size:1.1rem;margin-bottom:.4rem}
+footer a{color:var(--sun)}
+footer p{font-size:.95rem}
+
+@media(max-width:720px){.concept{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home"><i></i>Gallery Name</a>
+  <nav aria-label="Main">
+    <a href="#home" data-link="home">Home</a>
+    <a href="#gallery" data-link="gallery">Gallery</a>
+    <a href="#about" data-link="about">About us</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section class="view" id="home">
+    <div class="wrap hero">
+      <h1 class="big" aria-label="Make it loud, make it weird">
+        <!-- Edit the headline. JS wraps each letter so it wiggles on hover. -->
+        <span class="wiggle">Art that</span><br>
+        <span class="wiggle c1">can't sit still.</span>
+      </h1>
+      <p class="tag">Placeholder tagline: a short, punchy line about your gallery.</p>
+      <a class="btn" href="#gallery">Enter the gallery</a>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div>New work &nbsp;✦&nbsp; Fresh colors &nbsp;✦&nbsp; Strange shapes &nbsp;✦&nbsp; New work &nbsp;✦&nbsp; Fresh colors &nbsp;✦&nbsp; Strange shapes &nbsp;✦&nbsp; New work &nbsp;✦&nbsp; Fresh colors &nbsp;✦&nbsp; Strange shapes</div>
+    </div>
+
+    <div class="wrap concept">
+      <h2>The concept</h2>
+      <div class="card">
+        <p>Placeholder: explain the idea behind your site here. What kind of art lives in this gallery, and why did you start it?</p>
+        <p>Placeholder: add a second paragraph about how visitors should experience it, who the artists are, or what makes the space different.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="view" id="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h1>Gallery</h1>
+      </div>
+      <!-- To use a real image: replace the placeholder text inside .ph with <img src="your-image.jpg" alt="Description">
+           To add more pieces, copy one <button class="frame">…</button> block. -->
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view" id="about">
+    <div class="wrap about">
+      <h1>About us</h1>
+      <h2>Subheading goes here</h2>
+      <p>Placeholder paragraph one. Tell visitors who you are and what you do.</p>
+      <p>Placeholder paragraph two. Share your story, your artists, or your mission.</p>
+      <p>Placeholder paragraph three. Add as many paragraphs as you like.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Gallery Name</h3>
+      <p>Placeholder: one line about your gallery.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p><a href="mailto:hello@example.com">hello@example.com</a><br>(555) 123-4567</p>
+    </div>
+    <div>
+      <h3>Find us</h3>
+      <p>123 Placeholder Street<br>City, State 00000<br><a href="#">@yourhandle</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lightbox">
+  <div class="ph" id="lbImg"></div>
+  <h2 id="lbTitle"></h2>
+  <button type="button" id="lbClose">Close</button>
+</dialog>
+
+<script>
+(function(){
+  // ---- Gallery pieces: edit titles, add image paths in `src` ----
+  var pieces = [];
+  for (var i = 1; i <= 8; i++) pieces.push({title:"Artwork title " + i, artist:"Artist name", src:""});
+
+  var grid = document.getElementById("grid");
+  var lb = document.getElementById("lightbox");
+  pieces.forEach(function(p, idx){
+    var b = document.createElement("button");
+    b.className = "frame";
+    b.type = "button";
+    var ph = document.createElement("div");
+    ph.className = "ph";
+    if (p.src) { var im = document.createElement("img"); im.src = p.src; im.alt = p.title; ph.appendChild(im); }
+    else ph.textContent = "Image " + (idx + 1);
+    var cap = document.createElement("small");
+    cap.textContent = p.title;
+    b.appendChild(ph); b.appendChild(cap);
+    b.addEventListener("click", function(){
+      var big = document.getElementById("lbImg");
+      big.innerHTML = "";
+      if (p.src) { var i2 = document.createElement("img"); i2.src = p.src; i2.alt = p.title; big.appendChild(i2); }
+      else big.textContent = "Image " + (idx + 1);
+      document.getElementById("lbTitle").textContent = p.title + " — " + p.artist;
+      lb.showModal();
+    });
+    grid.appendChild(b);
+  });
+  document.getElementById("lbClose").onclick = function(){ lb.close(); };
+  lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+
+  // ---- Wiggly letters in the home headline ----
+  document.querySelectorAll(".wiggle").forEach(function(el){
+    var t = el.textContent; el.textContent = ""; el.classList.remove("wiggle");
+    el.style.display = "inline";
+    t.split("").forEach(function(ch){
+      var s = document.createElement("span");
+      s.setAttribute("aria-hidden","true");
+      s.innerHTML = ch === " " ? "&nbsp;" : ch.replace("&","&amp;");
+      el.appendChild(s);
+    });
+  });
+
+  // ---- Simple page routing (#home, #gallery, #about) ----
+  var views = ["home","gallery","about"];
+  function route(){
+    var h = location.hash.replace("#","");
+    if (views.indexOf(h) < 0) h = "home";
+    views.forEach(function(v){
+      document.getElementById(v).classList.toggle("active", v === h);
+    });
+    document.querySelectorAll("[data-link]").forEach(function(a){
+      if (a.dataset.link === h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    document.title = h.charAt(0).toUpperCase() + h.slice(1) + " — Gallery Name";
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
