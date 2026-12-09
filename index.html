@@ -46,10 +46,20 @@ h1.big .c1{color:var(--pink)} h1.big .c2{color:var(--ink);-webkit-text-stroke:0}
 .ticker{border-block:var(--border);background:var(--ink);color:var(--sun);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1.3rem;padding:.5rem 0}
 .ticker div{display:inline-block;padding-left:100%;animation:slide 22s linear infinite}
 @keyframes slide{to{transform:translateX(-100%)}}
-.concept{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;align-items:start}
-.concept h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1;letter-spacing:-.04em}
-.concept .card{background:var(--white);border:var(--border);border-radius:22px;box-shadow:var(--pop);padding:1.75rem;transform:rotate(1deg)}
-.concept p+p{margin-top:1rem}
+
+/* THE IDEA (centered) */
+.idea{max-width:780px;text-align:center;padding-block:4.5rem}
+.idea h2{font-size:clamp(2.8rem,9vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-.05em;display:inline-block;position:relative}
+.idea h2::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.02em;height:.28em;background:var(--sun);border:var(--border);border-radius:99px;z-index:-1;transform:rotate(-1.5deg)}
+.idea .lead{margin:1.75rem auto 0;font-size:clamp(1.35rem,3.5vw,1.9rem);font-weight:600;line-height:1.25;letter-spacing:-.02em;max-width:24ch}
+.idea .card{margin:2rem auto 0;background:var(--white);border:var(--border);border-radius:24px;box-shadow:var(--pop);padding:1.75rem 2rem;transform:rotate(-1deg);max-width:60ch}
+.idea .card p+p{margin-top:1rem}
+.chips{list-style:none;padding:0;margin:2.25rem 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem}
+.chips li{font-weight:800;border:var(--border);border-radius:99px;padding:.3rem 1.1rem;box-shadow:3px 3px 0 var(--ink);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.chips li:nth-child(1){background:var(--pink);transform:rotate(-3deg)}
+.chips li:nth-child(2){background:var(--mint);transform:rotate(2deg)}
+.chips li:nth-child(3){background:var(--sun);transform:rotate(-2deg)}
+.chips li:hover{transform:rotate(0) scale(1.1)}
 
 /* GALLERY */
 .gallery-head{margin-bottom:2rem}
@@ -85,7 +95,7 @@ footer h3{color:var(--mint);font-size:1.1rem;margin-bottom:.4rem}
 footer a{color:var(--sun)}
 footer p{font-size:.95rem}
 
-@media(max-width:720px){.concept{grid-template-columns:1fr}}
+@media(max-width:560px){.idea .card{padding:1.25rem 1.25rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -104,7 +114,7 @@ footer p{font-size:.95rem}
   <!-- ============ HOME ============ -->
   <section class="view" id="home">
     <div class="wrap hero">
-      <h1 class="big" aria-label="Make it loud, make it weird">
+      <h1 class="big" aria-label="Art made by people like you.">
         <!-- Edit the headline. JS wraps each letter so it wiggles on hover. -->
         <span class="wiggle">Art made by</span><br>
         <span class="wiggle c1">people like you.</span>
@@ -117,12 +127,20 @@ footer p{font-size:.95rem}
       <div>Local artists &nbsp;✦&nbsp; Handmade works &nbsp;✦&nbsp; Every medium &nbsp;✦&nbsp; Local artists &nbsp;✦&nbsp; Handmade works &nbsp;✦&nbsp; Every medium &nbsp;✦&nbsp; Local artists &nbsp;✦&nbsp; Handmade works &nbsp;✦&nbsp; Every medium</div>
     </div>
 
-    <div class="wrap concept">
+    <!-- THE IDEA: centered section -->
+    <div class="wrap idea">
       <h2>The idea?</h2>
+      <p class="lead">One gallery for all the creative people in town.</p>
       <div class="card">
-        <p>To bring together a collection of works created by the talented artists of our town.</p>
-        <p>Every artist featured on this site is a neighbor, a friend, and someone within your community. Their art makes our community a little bit brighter.</p>
+        <p>The Coalescence Collective brings together work made by the talented artists of our town, in every style and every medium.</p>
+        <p>Every artist featured here is a neighbor, a friend, or someone you might pass on the street. Their art makes our community a little bit brighter.</p>
       </div>
+      <ul class="chips" aria-label="Who is featured">
+        <li>Neighbors</li>
+        <li>Friends</li>
+        <li>Makers</li>
+      </ul>
+      <a class="btn" href="#gallery">Meet the artists</a>
     </div>
   </section>
 
@@ -158,7 +176,7 @@ footer p{font-size:.95rem}
     </div>
     <div>
       <h3>Contact</h3>
-      <p><a href="mailto:devanyoberle@gmail.com">devanyoberle@gmail.com</a>
+      <p><a href="mailto:devanyoberle@gmail.com">devanyoberle@gmail.com</a></p>
     </div>
     <div>
       <h3>Find us</h3>
@@ -228,7 +246,7 @@ footer p{font-size:.95rem}
     document.querySelectorAll("[data-link]").forEach(function(a){
       if (a.dataset.link === h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
     });
-    document.title = h.charAt(0).toUpperCase() + h.slice(1) + " — Gallery Name";
+    document.title = h.charAt(0).toUpperCase() + h.slice(1) + " — The Coalescence Collective";
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange", route);
