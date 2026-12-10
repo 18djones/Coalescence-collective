@@ -24,7 +24,7 @@ nav{display:flex;gap:.6rem;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;padding:.35rem 1rem;border:var(--border);border-radius:99px;background:var(--white);transition:transform .15s,box-shadow .15s,background .15s}
 nav a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink);background:var(--hl)}
 nav a[aria-current="page"]{background:var(--ink);color:var(--white)}
-nav a[aria-current="page"]:hover{color:var(--ink)}
+nav a[aria-current="page"]:hover{color:var(--white)}
 
 main{flex:1}
 .view{display:none;animation:none}
