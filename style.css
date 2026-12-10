@@ -38,8 +38,8 @@ h1.big span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.
 h1.big span:hover{transform:translateY(-.12em) rotate(-8deg)}
 h1.big .c1{color:var(--coral-d)}
 .tag{margin-top:1.5rem;font-size:1.25rem;max-width:34ch}
-.btn{display:inline-block;margin-top:1.5rem;font-weight:800;text-decoration:none;background:var(--cobalt);color:var(--white);border:var(--border);border-radius:14px;padding:.7rem 1.4rem;box-shadow:var(--pop);transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);background:var(--cobalt-d)}
+.btn{display:inline-block;margin-top:1.5rem;font-weight:800;text-decoration:none;background:var(--h1);color:var(--white);border:var(--border);border-radius:14px;padding:.7rem 1.4rem;box-shadow:var(--pop);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);background:var(--h1)}
 .ticker{border-block:var(--border);background:var(--ink);color:var(--coral);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1.3rem;padding:.5rem 0}
 .ticker div{display:inline-block;padding-left:100%;animation:slide 22s linear infinite}
 @keyframes slide{to{transform:translateX(-100%)}}
