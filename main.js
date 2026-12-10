@@ -17,6 +17,9 @@
   {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster2.jpeg"},
   {title:"Untitled", artist:"Crystal Dawn", src:"Karichner1.jpeg"},
   {title:"Untitled", artist:"Crystal Dawn", src:"Karichner2.jpeg"},
+  {title:"Omphalotus illudens", artist:"Rayne Burgin", src:"Burgin1.jpeg"},
+  {title:"Tamandua tetradactyla", artist:"Rayne Burgin", src:"Burgin2.jpeg"},
+
 
   ];
   var grid = document.getElementById("grid");
