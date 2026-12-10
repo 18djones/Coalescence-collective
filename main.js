@@ -12,13 +12,14 @@
   {title:"Untitled", artist:"Meg White", src:"White2.jpg"},
   {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan1.jpeg"},
   {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan2.jpeg"},
+  {title:"Omphalotus illudens", artist:"Rayne Burgin", src:"Burgin1.jpeg", italic:true},
+  {title:"Tamandua tetradactyla", artist:"Rayne Burgin", src:"Burgin2.jpeg", italic:true},
   {title:"Untitled", artist:"Tyler Wirth", src:"Wirth1.jpeg"},
   {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster1.jpeg"},
   {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster2.jpeg"},
   {title:"Untitled", artist:"Crystal Dawn", src:"Karichner1.jpeg"},
   {title:"Untitled", artist:"Crystal Dawn", src:"Karichner2.jpeg"},
-  {title:"Omphalotus illudens", artist:"Rayne Burgin", src:"Burgin1.jpeg"},
-  {title:"Tamandua tetradactyla", artist:"Rayne Burgin", src:"Burgin2.jpeg"},
+  
 
 
   ];
