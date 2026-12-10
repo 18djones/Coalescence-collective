@@ -35,13 +35,19 @@
     else ph.textContent = "Image " + (idx + 1);
     var cap = document.createElement("small");
     cap.textContent = p.title;
+    if (p.italic) cap.style.fontStyle = "italic";
     b.appendChild(ph); b.appendChild(cap);
     b.addEventListener("click", function(){
       var big = document.getElementById("lbImg");
       big.innerHTML = "";
       if (p.src) { var i2 = document.createElement("img"); i2.src = p.src; i2.alt = p.title; big.appendChild(i2); }
       else big.textContent = "Image " + (idx + 1);
-      document.getElementById("lbTitle").textContent = p.title + " — " + p.artist;
+      var lbT = document.getElementById("lbTitle");
+lbT.textContent = "";
+var titleEl = document.createElement(p.italic ? "em" : "span");
+titleEl.textContent = p.title;
+lbT.appendChild(titleEl);
+lbT.appendChild(document.createTextNode(" — " + p.artist));
       var blurbEl = document.getElementById("lbBlurb");
 blurbEl.textContent = p.blurb || "";
 blurbEl.hidden = !p.blurb;
