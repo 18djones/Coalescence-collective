@@ -2,7 +2,12 @@
   // ---- Gallery pieces: edit titles, add image paths in `src` ----
   // Example with a real image: {title:"Sunset", artist:"Jane Doe", src:"images/sunset.jpg"}
   var pieces = [];
-  for (var i = 1; i <= 8; i++) pieces.push({title:"Artwork title " + i, artist:"Artist name", src:""});
+  {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino1.jpg"}
+  {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino2.jpg"}
+  {title:"Siren", artist:"Cheyanne Avenbaum", src:"Avenbaum1.jpg"}
+  {title:"Buko", artist:"Cheyanne Avenbaum", src:"Avenbaum2.jpg"}
+  {title:"Mater Dolorosa", artist:"Kate Muprhy", src:"Murphy1.jpg"}
+  {title:"Smoked Brisket", artist:"Kate Muprhy", src:"Murphy2.jpg"}
 
   var grid = document.getElementById("grid");
   var lb = document.getElementById("lightbox");
