@@ -16,7 +16,7 @@ a{color:inherit}
 :focus-visible{outline:3px dashed var(--cobalt);outline-offset:3px}
 
 /* NAV */
-header{position:sticky;top:0;z-index:10;background:var(--lav);border-bottom:var(--border);padding:.8rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:var(--border);padding:.8rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 .logo{font-weight:800;font-size:1.4rem;text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:.5rem}
 .logo i{width:1.5rem;height:1.5rem;background:var(--coral);border:var(--border);border-radius:50% 50% 50% 0;display:inline-block;transition:transform .4s}
 .logo:hover i{transform:rotate(270deg)}
