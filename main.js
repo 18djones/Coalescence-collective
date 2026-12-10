@@ -8,6 +8,15 @@
   {title:"Buko", artist:"Cheyanne Avenbaum", src:"Avenbaum2.jpg"}
   {title:"Mater Dolorosa", artist:"Kate Muprhy", src:"Murphy1.jpg"}
   {title:"Smoked Brisket", artist:"Kate Muprhy", src:"Murphy2.jpg"}
+  {title:"Untitled", artist:"Meg White", src:"White1.jpg"}
+  {title:"Untitled", artist:"Meg White", src:"White2.jpg"}
+  {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan1.jpg"}
+  {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan2.jpg"}
+  {title:"Untitled", artist:"Tyler Wirth", src:"Wirth1.jpg"}
+  {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster1.jpg"}
+  {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster2.jpg"}
+  {title:"Untitled", artist:"Crystal Dawn", src:"Karichner1.jpg"}
+  {title:"Untitled", artist:"Crystal Dawn", src:"Karichner2.jpg"}
 
   var grid = document.getElementById("grid");
   var lb = document.getElementById("lightbox");
