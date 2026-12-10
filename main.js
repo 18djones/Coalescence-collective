@@ -38,6 +38,9 @@
       if (p.src) { var i2 = document.createElement("img"); i2.src = p.src; i2.alt = p.title; big.appendChild(i2); }
       else big.textContent = "Image " + (idx + 1);
       document.getElementById("lbTitle").textContent = p.title + " — " + p.artist;
+      var blurbEl = document.getElementById("lbBlurb");
+blurbEl.textContent = p.blurb || "";
+blurbEl.hidden = !p.blurb;
       lb.showModal();
     });
     grid.appendChild(b);
