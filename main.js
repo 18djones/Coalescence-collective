@@ -1,7 +1,7 @@
 (function(){
   // ---- Gallery pieces: edit titles, add image paths in `src` ----
   // Example with a real image: {title:"Sunset", artist:"Jane Doe", src:"images/sunset.jpg"}
-  var pieces = [];
+  var pieces = [
   {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino1.jpg"}
   {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino2.jpg"}
   {title:"Siren", artist:"Cheyanne Avenbaum", src:"Avenbaum1.jpg"}
@@ -18,6 +18,7 @@
   {title:"Untitled", artist:"Crystal Dawn", src:"Karichner1.jpg"}
   {title:"Untitled", artist:"Crystal Dawn", src:"Karichner2.jpg"}
 
+  ];
   var grid = document.getElementById("grid");
   var lb = document.getElementById("lightbox");
   pieces.forEach(function(p, idx){
