@@ -88,6 +88,8 @@ dialog .ph img,#lbImg img{display:block;width:auto;height:auto;max-width:100%;ma
 dialog h2{margin-top:1rem;font-size:1.4rem}
 dialog button{margin-top:1rem;font:inherit;font-weight:800;background:var(--cobalt);color:var(--white);border:var(--border);border-radius:99px;padding:.3rem 1.4rem;cursor:pointer;transition:background .15s,color .15s}
 dialog button:hover{background:var(--hl);color:var(--ink)}
+dialog p#lbBlurb{margin:.6rem auto 0;max-width:60ch;font-size:1rem;line-height:1.5;text-align:center}
+dialog p#lbBlurb[hidden]{display:none}
 
 /* ABOUT */
 .about{max-width:680px}
