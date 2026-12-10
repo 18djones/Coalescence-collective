@@ -2,21 +2,21 @@
   // ---- Gallery pieces: edit titles, add image paths in `src` ----
   // Example with a real image: {title:"Sunset", artist:"Jane Doe", src:"images/sunset.jpg"}
   var pieces = [
-  {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino1.jpg"}
-  {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino2.jpg"}
-  {title:"Siren", artist:"Cheyanne Avenbaum", src:"Avenbaum1.jpg"}
-  {title:"Buko", artist:"Cheyanne Avenbaum", src:"Avenbaum2.jpg"}
-  {title:"Mater Dolorosa", artist:"Kate Muprhy", src:"Murphy1.jpg"}
-  {title:"Smoked Brisket", artist:"Kate Muprhy", src:"Murphy2.jpg"}
-  {title:"Untitled", artist:"Meg White", src:"White1.jpg"}
-  {title:"Untitled", artist:"Meg White", src:"White2.jpg"}
-  {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan1.jpg"}
-  {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan2.jpg"}
-  {title:"Untitled", artist:"Tyler Wirth", src:"Wirth1.jpg"}
-  {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster1.jpg"}
-  {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster2.jpg"}
-  {title:"Untitled", artist:"Crystal Dawn", src:"Karichner1.jpg"}
-  {title:"Untitled", artist:"Crystal Dawn", src:"Karichner2.jpg"}
+  {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino1.jpg"},
+  {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino2.jpg"},
+  {title:"Siren", artist:"Cheyanne Avenbaum", src:"Avenbaum1.jpg"},
+  {title:"Buko", artist:"Cheyanne Avenbaum", src:"Avenbaum2.jpg"},
+  {title:"Mater Dolorosa", artist:"Kate Muprhy", src:"Murphy1.jpg"},
+  {title:"Smoked Brisket", artist:"Kate Muprhy", src:"Murphy2.jpg"},
+  {title:"Untitled", artist:"Meg White", src:"White1.jpg"},
+  {title:"Untitled", artist:"Meg White", src:"White2.jpg"},
+  {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan1.jpg"},
+  {title:"Untitled", artist:"Agnes Scanlan", src:"Scanlan2.jpg"},
+  {title:"Untitled", artist:"Tyler Wirth", src:"Wirth1.jpg"},
+  {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster1.jpg"},
+  {title:"Untitled", artist:"Deanna LaMaster", src:"LaMaster2.jpg"},
+  {title:"Untitled", artist:"Crystal Dawn", src:"Karichner1.jpg"},
+  {title:"Untitled", artist:"Crystal Dawn", src:"Karichner2.jpg"},
 
   ];
   var grid = document.getElementById("grid");
