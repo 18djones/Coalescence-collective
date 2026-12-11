@@ -1,6 +1,4 @@
 (function(){
-  // ---- Gallery pieces: edit titles, add image paths in `src` ----
-  // Example with a real image: {title:"Sunset", artist:"Jane Doe", src:"images/sunset.jpg"}
   var pieces = [
   {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino1.jpg", blurb:"Ronan Pizzino is an 11-year old artist based in Lock Haven, PA. Ronan has been creating art since he was a baby, and has a passion for creation that leads him to make new pieces of art every day."},
   {title:"Untitled", artist:"Ronan Pizzino", src:"Pizzino2.jpg", blurb:"Ronan Pizzino is an 11-year old artist based in Lock Haven, PA. Ronan has been creating art since he was a baby, and has a passion for creation that leads him to make new pieces of art every day."},
@@ -58,7 +56,7 @@ blurbEl.hidden = !p.blurb;
   document.getElementById("lbClose").onclick = function(){ lb.close(); };
   lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
 
-  // ---- Wiggly letters in the home headline ----
+  
   document.querySelectorAll(".wiggle").forEach(function(el){
     var t = el.textContent; el.textContent = ""; el.classList.remove("wiggle");
     el.style.display = "inline";
@@ -70,7 +68,7 @@ blurbEl.hidden = !p.blurb;
     });
   });
 
-  // ---- Simple page routing (#home, #gallery, #about) ----
+
   var views = ["home","gallery","about"];
   function route(){
     var h = location.hash.replace("#","");
